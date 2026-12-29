@@ -47,7 +47,6 @@ Components in the platform act as microservices and the main approach is to keep
 | [auth-opa-policies](https://github.com/OmniTrustILM/auth-opa-policies) | OPA policies for evaluating access control permissions                       |
 | [scheduler](https://github.com/OmniTrustILM/scheduler)                 | Scheduler of activities and tasks                                            |
 | [interfaces](https://github.com/OmniTrustILM/interfaces)               | Interface definitions and common objects for the platform                    |
-| [utils-service](https://github.com/OmniTrustILM/utils-service)         | Utils service to support various certificate and key handling                |
 | [dependencies](https://github.com/OmniTrustILM/dependencies)           | Common dependencies for Java projects                                        |
 
 ### User Interfaces
