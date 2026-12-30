@@ -39,7 +39,7 @@ jobs:
       # survive the narrowing.
       - name: Generate App token (narrow)
         if: github.event.action == 'opened' || github.event.action == 'reopened'
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: token-narrow
         with:
           app-id: ${{ secrets.ILM_PROJECT_BOT_APP_ID }}
@@ -52,7 +52,7 @@ jobs:
       # a different repo than the child).
       - name: Generate App token (broad, for version-propagation)
         if: ${{ !cancelled() && github.event.action == 'opened' }}
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: token-broad
         with:
           app-id: ${{ secrets.ILM_PROJECT_BOT_APP_ID }}
