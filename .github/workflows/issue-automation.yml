@@ -27,6 +27,7 @@ permissions:
 concurrency:
   group: issue-automation-${{ github.event.issue.number }}
   cancel-in-progress: false
+  queue: max # keep every waiting reopen event
 
 jobs:
   run:
@@ -38,7 +39,7 @@ jobs:
       # survive the narrowing.
       - name: Generate App token (narrow)
         if: github.event.action == 'opened' || github.event.action == 'reopened'
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: token-narrow
         with:
           app-id: ${{ secrets.ILM_PROJECT_BOT_APP_ID }}
@@ -50,8 +51,8 @@ jobs:
       # version-propagation, which reads the PARENT issue (may live in
       # a different repo than the child).
       - name: Generate App token (broad, for version-propagation)
-        if: github.event.action == 'opened'
-        uses: actions/create-github-app-token@v1
+        if: ${{ !cancelled() && github.event.action == 'opened' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: token-broad
         with:
           app-id: ${{ secrets.ILM_PROJECT_BOT_APP_ID }}
@@ -59,7 +60,7 @@ jobs:
           owner: OmniTrustILM
 
       - name: Add to project
-        if: github.event.action == 'opened'
+        if: ${{ !cancelled() && github.event.action == 'opened' }}
         uses: OmniTrustILM/.github/.github/actions/auto-add-to-project@issue-automation-v1
         with:
           github-token: ${{ steps.token-narrow.outputs.token }}
